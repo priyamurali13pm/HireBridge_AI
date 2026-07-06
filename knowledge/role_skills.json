@@ -1,0 +1,33 @@
+{
+  "Data Scientist": {
+    "skills": {
+      "Python": 10,
+      "SQL": 9,
+      "Pandas": 9,
+      "NumPy": 8,
+      "Machine Learning": 10,
+      "Statistics": 9,
+      "Scikit-learn": 9,
+      "Git": 6
+    }
+  },
+  "Data Analyst": {
+    "skills": {
+      "SQL": 10,
+      "Excel": 10,
+      "Power BI": 9,
+      "Python": 8,
+      "Statistics": 8
+    }
+  },
+  "AI Engineer": {
+    "skills": {
+      "Python": 10,
+      "Deep Learning": 10,
+      "TensorFlow": 9,
+      "PyTorch": 9,
+      "LLMs": 10,
+      "MLOps": 8
+    }
+  }
+}
