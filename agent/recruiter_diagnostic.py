@@ -1,11 +1,12 @@
-import time
 import os
 import json
+import time
 
 from dotenv import load_dotenv
 from google import genai
 
 load_dotenv()
+
 
 # Uses Gemini API to generate recruiter-style resume evaluation
 def generate_recruiter_diagnostic(resume_text, role):
@@ -13,9 +14,7 @@ def generate_recruiter_diagnostic(resume_text, role):
     Generate recruiter-style resume diagnostic.
     """
 
-    client = genai.Client(
-        api_key=os.getenv("GOOGLE_API_KEY")
-    )
+    client = genai.Client(api_key=os.getenv("GOOGLE_API_KEY"))
 
     prompt = f"""
     You are a Senior Technical Recruiter.
@@ -70,12 +69,13 @@ def generate_recruiter_diagnostic(resume_text, role):
     }}
     """
 
-        response = None
+    response = None
     for attempt in range(3):
         try:
             response = client.models.generate_content(
                 model="gemini-2.5-flash",
-                contents=prompt
+                contents=prompt,
+                config={"response_mime_type": "application/json"},
             )
             break
         except Exception:
@@ -87,9 +87,9 @@ def generate_recruiter_diagnostic(resume_text, role):
             "raw_response": ""
         }
 
-    response_text = response.text.strip()
-    
-   # Remove markdown fences if present
+    response_text = (response.text or "").strip()
+
+    # Remove markdown fences if present
     response_text = response_text.replace("```json", "").replace("```", "").strip()
 
     try:
@@ -98,6 +98,6 @@ def generate_recruiter_diagnostic(resume_text, role):
 
     except json.JSONDecodeError:
         return {
-        "error": "Invalid JSON returned by Gemini",
-        "raw_response": response_text
-    }
+            "error": "Invalid JSON returned by Gemini",
+            "raw_response": response_text
+        }
