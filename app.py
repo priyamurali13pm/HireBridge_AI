@@ -25,6 +25,7 @@ uploaded_file = st.file_uploader(
 
 if uploaded_file:
 
+    os.makedirs("uploads", exist_ok=True)
     file_path = f"uploads/{uploaded_file.name}"
 
     with open(file_path, "wb") as f:
@@ -33,6 +34,10 @@ if uploaded_file:
     st.success("✅ Resume uploaded successfully!")
 
 if st.button("Analyze Resume"):
+
+        if not uploaded_file:
+        st.warning("Please upload a PDF resume first.")
+        st.stop()
 
     result = analyze_candidate(file_path, "Data Scientist")
 
