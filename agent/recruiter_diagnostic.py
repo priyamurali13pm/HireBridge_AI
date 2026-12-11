@@ -1,3 +1,4 @@
+import time
 import os
 import json
 
@@ -69,10 +70,22 @@ def generate_recruiter_diagnostic(resume_text, role):
     }}
     """
 
-    response = client.models.generate_content(
-        model="gemini-2.5-flash",
-        contents=prompt
-    )
+        response = None
+    for attempt in range(3):
+        try:
+            response = client.models.generate_content(
+                model="gemini-2.5-flash",
+                contents=prompt
+            )
+            break
+        except Exception:
+            time.sleep(3 * (attempt + 1))
+
+    if response is None:
+        return {
+            "error": "Gemini is busy right now. Please try again in a minute.",
+            "raw_response": ""
+        }
 
     response_text = response.text.strip()
     
