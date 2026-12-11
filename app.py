@@ -36,7 +36,7 @@ if uploaded_file:
 if st.button("Analyze Resume"):
 
         if not uploaded_file:
-        st.warning("Please upload a PDF resume first.")
+           st.warning("Please upload a PDF resume first.")
         st.stop()
 
     result = analyze_candidate(file_path, "Data Scientist")
