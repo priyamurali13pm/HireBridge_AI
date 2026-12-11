@@ -23,7 +23,7 @@ def generate_recruiter_diagnostic(resume_text, role):
     {role}
 
     Resume:
-    {resume_text[:1200]}
+    {resume_text[:6000]}
 
     Return ONLY valid JSON.
     Recommendation Rules
