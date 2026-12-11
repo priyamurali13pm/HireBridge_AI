@@ -68,8 +68,6 @@ def generate_recruiter_diagnostic(resume_text, role):
         }}
     }}
     """
-    print("=== PROMPT ===")
-    print(prompt)
 
     response = client.models.generate_content(
         model="gemini-2.5-flash",
