@@ -1,4 +1,5 @@
 import streamlit as st
+import os
 from tools.career_pipeline import analyze_candidate
 from tools.resume_tool import extract_resume_text
 from tools.skill_extractor import extract_skills
