@@ -101,7 +101,7 @@ if st.button("Analyze Resume"):
     decision = recommendation.get("decision", "")
     reason = recommendation.get("reason", "")
     
-    if decision == "Apply Now":
+    if decision == "Ready to Apply":
         st.success(decision)
 
     elif decision == "Apply After Resume Improvements":
