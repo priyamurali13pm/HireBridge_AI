@@ -1,183 +1,240 @@
 # 💼 HireBridge AI – AI Career Decision Agent
 
-## Overview
+### AI Career Decision Agent: resume analysis, skill gaps, and a recruiter-style diagnostic
 
-HireBridge AI is an AI-powered Career Decision Agent that helps students, freshers, and career-break professionals evaluate their readiness for a target job role.
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://hirebridgeai-ffhr38qxbagsbus5xtlmgc.streamlit.app/)
 
-Instead of only matching keywords, HireBridge AI analyzes resumes, identifies missing skills, estimates career readiness, and generates personalized recruiter-style feedback with actionable learning recommendations.
+**Live Demo:** https://hirebridgeai-ffhr38qxbagsbus5xtlmgc.streamlit.app/
 
----
+> If the app has been idle, it may show a "sleeping" screen. Click the button to wake it up and wait about a minute.
+>
+> Please do not upload resumes that contain sensitive personal information to the public demo.
 
-## Problem Statement
-
-Many candidates fail to receive interview calls because they do not know:
-
-- Which skills are missing
-- Whether their resume matches the target role
-- How recruiters evaluate resumes
-- What to improve before applying
-
-Existing resume checkers mainly focus on ATS keywords and provide generic suggestions.
-
-HireBridge AI acts as an AI Career Decision Agent that provides structured, evidence-based guidance before candidates apply.
+HireBridge AI helps a job seeker understand how ready they are for a target role. You upload a resume as a PDF, and the app finds your skills, compares them with what the role needs, shows what is missing, scores your readiness, builds a learning roadmap, and gives a recruiter-style review of the resume using Gemini.
 
 ---
 
-## Solution
+## 🎯 Problem Statement
 
-The system combines deterministic resume analysis with Gemini-powered recruiter reasoning.
+Interview and job preparation is often fragmented and generic. Candidates rarely know which skills they are missing for a role, how a recruiter or an applicant tracking system (ATS) would read their resume, or what to improve first.
 
-Pipeline:
+## 💡 Solution
 
-Resume Upload
-↓
-Resume Text Extraction
-↓
-Skill Extraction
-↓
-Skill Gap Analysis
-↓
-Career Readiness Score
-↓
-Learning Roadmap
-↓
-AI Recruiter Diagnostic
-↓
-Career Recommendation
+HireBridge AI brings these answers into one place. From a single resume upload, it produces:
+
+- The skills found in the resume
+- The skills missing for the target role, each with a priority weight
+- A career readiness score out of 100 and a verdict
+- A personalized learning roadmap
+- A recruiter-style diagnostic powered by Gemini: profile score, ATS score, strengths, resume problems, the single highest-leverage fix, and a recommendation on whether to apply
 
 ---
 
-## 🏗️ System Architecture
-![HireBridge AI Architecture](images/architecture.png)
+## 🚀 Key Features
 
+### 📄 1. Resume Reading
+Extracts text from an uploaded PDF resume using PyMuPDF.
 
-                   HireBridge AI
+### 🧩 2. Skill Detection and Gap Analysis
+Finds the skills present in the resume and compares them with the skills the target role needs. Each missing skill carries a priority weight.
 
-                     User
-                       │
-                       ▼
-             Google ADK Root Agent
-                       │
-      ┌────────────────┼────────────────┐
-      │                │                │
-      ▼                ▼                ▼
- Resume Tool    Skill Extraction   Skill Gap Tool
-      │                │                │
-      └────────────────┼────────────────┘
-                       ▼
-              Decision Tool
-                       ▼
-              Roadmap Tool
-                       ▼
-      Gemini Recruiter Diagnostic
-                       ▼
-            Streamlit Dashboard
-                       ▼
-           Career Recommendation
+### 🎯 3. Career Readiness Score
+Turns the weight of the missing skills into a readiness score out of 100 and a plain-language verdict.
 
+### 🗺️ 4. Learning Roadmap
+Builds a step-by-step roadmap from the missing skills, so the candidate knows what to learn first.
 
-The Google ADK Root Agent orchestrates multiple specialized tools to analyze a candidate's resume.
+### 🧑‍💼 5. Recruiter Diagnostic (Gemini)
+Sends the resume and target role to Gemini 2.5 Flash, which acts as a senior technical recruiter and returns:
 
-Each tool performs a dedicated task such as resume extraction, skill identification, skill-gap analysis, career readiness scoring,     roadmap generation, and AI recruiter evaluation using Gemini.
-
-This modular architecture makes the system scalable, maintainable, and easy to extend with additional tools in the future.
+- Profile score and ATS score
+- Strengths
+- Resume problems
+- The highest-leverage fix
+- A recommendation: **Ready to Apply**, **Apply After Resume Improvements**, or **Strengthen Profile Before Applying**
 
 ---
 
-## Key Features
+## 🏗️ How It Works
 
-- Resume PDF Analysis
-- Skill Extraction
-- Missing Skill Detection
-- Career Readiness Score
-- Personalized Learning Roadmap
-- AI Recruiter Diagnostic
-- ATS-style Resume Feedback
-- Profile Score
+```text
+        Resume (PDF)
+             │
+             ▼
+     Extract resume text
+             │
+             ▼
+       Detect skills
+             │
+             ▼
+   Compare with role skills
+             │
+     ┌───────┴────────┐
+     ▼                ▼
+ Missing skills   Recruiter diagnostic
+ + weights        (Gemini 2.5 Flash)
+     │                │
+     ▼                │
+ Readiness score      │
+ + verdict            │
+     │                │
+     ▼                │
+ Learning roadmap     │
+     │                │
+     └───────┬────────┘
+             ▼
+  Career Readiness Report
+      (Streamlit app)
+```
 
----
-
-## Technology Stack
-
-- Python
-- Google ADK
-- Gemini API
-- Streamlit
-- PyMuPDF
-- JSON
-- Git/GitHub
-
-## Development Tools
-
-- Google AI Studio
-- Google ADK
-- Gemini API
-- Streamlit
-- VS Code
-- Git & GitHub
-
----
-
-## Google AI Agents Course Concepts Demonstrated
-
-### ✅ Agent (ADK)
-
-- Built using Google ADK
-- Modular AI Career Decision Agent
-- Agent orchestrates multiple resume analysis tools
-
-### ✅ Tool-based Architecture
-
-The agent coordinates several tools:
-
-- Resume Extraction Tool
-- Skill Extraction Tool
-- Skill Gap Tool
-- Decision Tool
-- Roadmap Tool
-- Recruiter Diagnostic Tool
-
-### ✅ Security
-
-- API keys stored in `.env`
-- `.gitignore` excludes secrets
-- Sensitive credentials are not committed
-
-### ✅ Deployability
-
-The project is designed as a Streamlit application and can be deployed with minimal configuration.
+The skill matching and scoring are rule-based, using weighted skills. The recruiter diagnostic uses a Gemini model prompted to return structured JSON.
 
 ---
 
-## Project Structure
+## 🛠️ Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| **Python** | Core language and application logic |
+| **Streamlit** | Interactive web interface |
+| **PyMuPDF** | Reading text from PDF resumes |
+| **Gemini 2.5 Flash** | Recruiter-style resume diagnostic |
+| **google-genai** | Python SDK used to call Gemini |
+| **Google ADK** | Agent definition (`root_agent`) with a resume tool |
+| **python-dotenv** | Loading the API key from a local `.env` file |
+| **Pandas / NumPy** | Data handling |
+| **Git / GitHub** | Version control |
+
+---
+
+## 📁 Project Structure
 
 ```text
 HireBridge_AI/
 │
-├── agent/
-├── hirebridge_adk/
-├── tools/
-├── uploads/
 ├── app.py
 ├── requirements.txt
-└── README.md
+├── README.md
+│
+├── agent/
+│   ├── __init__.py
+│   ├── prompts.py
+│   ├── recruiter_diagnostic.py
+│   ├── recruiter_diagnostic_prompt.py
+│   ├── report_generator.py
+│   ├── resume_diagnostic_prompt.py
+│   ├── root_agent.py
+│   └── tools.py
+│
+└── tools/
+    ├── __init__.py
+    ├── career_pipeline.py
+    ├── decision_tool.py
+    ├── readiness_score.py
+    ├── resource_tool.py
+    ├── resume_tool.py
+    ├── roadmap_tool.py
+    ├── skill_extractor.py
+    └── skill_gap_tool.py
 ```
 
 ---
 
-## Future Enhancements
+## ⚙️ Installation & Setup
 
-- MCP integration
-- LinkedIn profile analysis
-- GitHub portfolio evaluation
-- Multi-agent collaboration
-- Interview simulation
-- Cloud deployment
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/priyamurali13pm/HireBridge_AI.git
+cd HireBridge_AI
+```
+
+### 2. Create and activate a virtual environment
+
+For Windows:
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate
+```
+
+For macOS / Linux:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+### 3. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Add your Gemini API key
+
+Create a file named `.env` in the project folder:
+
+```text
+GOOGLE_API_KEY=your_gemini_api_key
+```
+
+You can create a key at https://ai.google.dev/gemini-api/docs/api-key.
+
+### 5. Run the application
+
+```bash
+streamlit run app.py
+```
+
+The app opens in your browser at `http://localhost:8501`.
 
 ---
 
-## Author
+## ▶️ How to Use
+
+1. Open the live demo, or run the app locally.
+2. Click **Browse files** and upload a resume as a PDF.
+3. Click **Analyze Resume**.
+4. Read the **Career Readiness Report**: skills found, missing skills with priority, readiness score and verdict.
+5. Follow the **Learning Roadmap** to see what to learn first.
+6. Read the **Recruiter Diagnostic** for the profile score, ATS score, strengths, resume problems, the highest-leverage fix, and the apply recommendation.
+
+---
+
+## 🔐 Security
+
+The Gemini API key is never stored in the source code. It is loaded from a local `.env` file, which is excluded from the repository through `.gitignore`. On the hosted app, the key is stored in the platform's secrets settings.
+
+---
+
+## ⚠️ Current Limitations
+
+- The target role is currently set to **Data Scientist**. A role selector is a planned improvement.
+- Skill matching uses a fixed set of weighted skills, so it works best for the roles and skills it was built around.
+- The recruiter diagnostic reads the first part of the resume (up to 6,000 characters).
+- Learning resource recommendations (`resource_tool.py`) are not yet connected to the app.
+- The Google ADK agent (`root_agent.py`) is defined in the project, but the Streamlit app currently runs through the analysis pipeline in `tools/career_pipeline.py`.
+- The public demo runs on a free hosting tier and depends on the Gemini API, so it can be slow, or busy at times.
+
+---
+
+## 🔮 Future Enhancements
+
+- 🎯 Let the user choose the target role
+- 📚 Connect learning resource recommendations to the roadmap
+- 🤖 Connect the Google ADK agent to the app
+- 🎤 Add mock interview practice
+- 💼 Add job recommendations based on the resume
+- 📄 Export the report as a PDF
+
+---
+
+## 👩‍💻 Author
 
 **Priyadarshini**
 
-AI/ML Enthusiast | Data Science Aspirant
+Data Science & AI/ML Enthusiast
+
+- 🔗 LinkedIn: [linkedin.com/in/priyadarshini-b-9828a3339](https://www.linkedin.com/in/priyadarshini-b-9828a3339)
+- 💻 GitHub: [github.com/priyamurali13pm](https://github.com/priyamurali13pm)
