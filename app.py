@@ -1,5 +1,5 @@
-import streamlit as st
 import os
+import streamlit as st
 from tools.career_pipeline import analyze_candidate
 from tools.resume_tool import extract_resume_text
 from tools.skill_extractor import extract_skills
@@ -35,12 +35,12 @@ if uploaded_file:
 
 if st.button("Analyze Resume"):
 
-        if not uploaded_file:
-           st.warning("Please upload a PDF resume first.")
+    if not uploaded_file:
+        st.warning("Please upload a PDF resume first.")
         st.stop()
 
     result = analyze_candidate(file_path, "Data Scientist")
-
+    
     st.header("Career Readiness Report")
     col1, col2, col3 = st.columns(3)
 
