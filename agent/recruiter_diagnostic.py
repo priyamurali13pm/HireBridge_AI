@@ -74,8 +74,8 @@ def generate_recruiter_diagnostic(resume_text, role):
         contents=prompt
     )
 
-    response_text = response.candidates[0].content.parts[0].text.strip()
-
+    response_text = response.text.strip()
+    
    # Remove markdown fences if present
     response_text = response_text.replace("```json", "").replace("```", "").strip()
 
