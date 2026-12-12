@@ -55,6 +55,30 @@ Sends the resume and target role to Gemini 2.5 Flash, which acts as a senior tec
 
 ---
 
+## Screenshots
+
+### Home: Resume Upload
+Upload your resume as a PDF to start the career analysis.
+
+![Home page](screenshots/hire_home.png)
+
+### Readiness Score
+Shows how ready your resume is for your target role, based on the skills found and the skills missing.
+
+![Readiness score](screenshots/hire_score.png)
+
+### Areas to Fix
+Highlights the gaps to work on to improve your profile.
+
+![Areas to fix](screenshots/hire_fix.png)
+
+### Recruiter Diagnostic
+Gemini-powered feedback on your resume from a recruiter's point of view.
+
+![Recruiter diagnostic](screenshots/hire_recruiter.png)
+
+---
+
 ## 🏗️ How It Works
 
 ```text
